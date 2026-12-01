@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿
+using UnityEngine;
 
 public class PlayerBehavior : MonoBehaviour
 {
@@ -12,6 +13,10 @@ public class PlayerBehavior : MonoBehaviour
     public GameObject Bullet;
     public Transform BulletSpawnPoint;
     public float BulletSpeed = 100f;
+
+    // Gunshot Audio
+    public AudioClip GunshotSound;
+    private AudioSource _audioSource;
 
     private Rigidbody _rb;
 
@@ -29,6 +34,9 @@ public class PlayerBehavior : MonoBehaviour
 
         _rb.freezeRotation = true;
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+        // Initialize AudioSource
+        _audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -89,6 +97,12 @@ public class PlayerBehavior : MonoBehaviour
         // Shoot
         if (_shootPressed)
         {
+            // Play Gunshot Sound
+            if (GunshotSound != null && _audioSource != null)
+            {
+                _audioSource.PlayOneShot(GunshotSound);
+            }
+
             GameObject newBullet = Instantiate(
                 Bullet,
                 BulletSpawnPoint.position,
